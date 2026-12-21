@@ -2,11 +2,13 @@ package com.music.songservice.exception;
 
 import com.music.songservice.dto.ValidationErrorResponse;
 import com.music.songservice.dto.ErrorResponse;
+import jakarta.persistence.ElementCollection;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -34,6 +36,11 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(SongAlreadyExistException.class)
     public ResponseEntity<ErrorResponse> handleSongAlreadyExist(SongAlreadyExistException exception){
         return buildErrorResponse(HttpStatus.CONFLICT, exception.getMessage());
+    }
+    @ExceptionHandler(HttpMediaTypeNotSupportedException.class)
+    public ResponseEntity<ErrorResponse> handleUnsupportedMediaType(HttpMediaTypeNotSupportedException exception) {
+        return buildErrorResponse(HttpStatus.BAD_REQUEST, "Invalid Content-Type: %s. Only application/json is supported"
+                .formatted(exception.getContentType()));
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
@@ -101,11 +108,11 @@ public class GlobalExceptionHandler {
             }
         }
 
-        log.error("Unexpected error occured", exception);
+        log.error("Unexpected error occurred", exception);
 
         return buildErrorResponse(
                 HttpStatus.INTERNAL_SERVER_ERROR,
-                "An unexpected error occured"
+                "An unexpected error occurred"
         );
     }
 
