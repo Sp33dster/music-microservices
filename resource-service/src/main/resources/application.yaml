@@ -1,3 +1,31 @@
 spring:
   application:
     name: resource-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/resource_db
+    username: ${RESOURCE_DB_USER:resource_user}
+    password: ${RESOURCE_DB_PASSWORD:resource_password}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+  http:
+    clients:
+      connect-timeout: 2s
+      read-timeout: 5s
+      redirects: dont_follow
+
+server:
+  port: 8081
+
+clients:
+  song-service:
+    base-url: ${SONG_SERVICE_URL:http://localhost:8082}
+
+logging:
+  level:
+    org.hibernate.SQL: DEBUG
+    org.hibernate.tool.schema: DEBUG
