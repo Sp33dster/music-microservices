@@ -3,13 +3,13 @@ spring:
     name: resource-service
 
   datasource:
-    url: jdbc:postgresql://localhost:5433/resource_db
-    username: ${RESOURCE_DB_USER:resource_user}
-    password: ${RESOURCE_DB_PASSWORD:resource_password}
+    url: "${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/resource_db}"
+    username: "${SPRING_DATASOURCE_USERNAME:resource_user}"
+    password: "${SPRING_DATASOURCE_PASSWORD:resource_password}"
 
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: none
     open-in-view: false
 
   http:
@@ -23,7 +23,7 @@ server:
 
 clients:
   song-service:
-    base-url: ${SONG_SERVICE_URL:http://localhost:8082}
+    base-url: "${SONG_SERVICE_URL:http://localhost:8082}"
 
 logging:
   level:
